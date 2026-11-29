@@ -1,130 +1,152 @@
-# AI Road Pothole Detection & Surface Hazard Analysis
-
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/)
-[![Ultralytics YOLOv8](https://img.shields.io/badge/Object%20Detection-YOLOv8-00FFFF.svg)](https://ultralytics.com/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![OpenCV](https://img.shields.io/badge/Vision-OpenCV%20Headless-5C3EE8.svg)](https://opencv.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
-
 <div align="center">
-  <img src="https://raw.githubusercontent.com/sohailahmed-bsrh/myportfolio/main/assets/images/thumbnail/road-pothole-detection.jpeg" width="850" alt="Road Pothole Detection Preview" style="border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);"/>
+
+<h1>Road Hazard & Pothole Detection System</h1>
+
+<img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=800&size=22&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=800&lines=Real-Time+Road+Safety+Object+Detection;YOLOv8+Computer+Vision+Inference;Interactive+Streamlit+Evaluation+Interface;Quantitative+Precision-Recall+Validation" alt="Typing Header" />
+
+<p><strong>Deep Learning Computer Vision System for Automated Road Surface Defect Detection</strong></p>
+
+<p>
+  <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=python,pytorch,opencv,streamlit,github&theme=dark" alt="Skills" /></a>
+</p>
+
+<p>
+  <a href="#overview">Overview</a> &bull;
+  <a href="#system-architecture">Architecture</a> &bull;
+  <a href="#visual-showcase-gallery">Visual Gallery</a> &bull;
+  <a href="#core-capabilities">Capabilities</a> &bull;
+  <a href="#installation--setup">Installation</a> &bull;
+  <a href="#author--contact-information">Author</a>
+</p>
+
 </div>
 
-## System Overview
-The **AI Road Pothole Detection & Surface Hazard Analysis Application** is an intelligent vision pipeline designed to automate road surface condition surveys, municipal highway maintenance audits, and autonomous driving hazard perception. Built upon a fine-tuned **Ultralytics YOLOv8** model, the platform detects surface irregularities, asphalt cracks, and potholes in both real-time video footage and high-resolution still photography.
+---
+<p align="center">
+  <a href="https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/" target="_blank">
+    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Live Streamlit App" />
+  </a>
+</p>
 
-> **Live Production Dashboard:** [Open Pothole Detection App](https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/)
+
+## Overview
+
+The Road Hazard & Pothole Detection System implements computer vision to identify, localize, and classify road surface degradation in real time. Powered by an Ultralytics YOLOv8 convolutional architecture trained on domain-specific road imagery, the system provides high mean Average Precision (mAP) under varying weather and illumination conditions.
 
 ---
 
-## Architectural Workflow & Inference Pipeline
+## Visual Showcase Gallery
+
+<table width="100%" align="center">
+  <tr>
+    <td width="50%" align="center"><b>Streamlit Inference Dashboard</b><br><sub>Real-time media upload and confidence parameter adjustment.</sub></td>
+    <td width="50%" align="center"><b>Urban Pothole Identification</b><br><sub>Bounding box localization on high-resolution road imagery.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screen_shot/home.png" alt="Home Dashboard" width="460"/></td>
+    <td align="center"><img src="screen_shot/detect_1.png" alt="Detection 1" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Complex Road Surface Defect</b><br><sub>Multi-hazard detection with localized bounding boxes.</sub></td>
+    <td width="50%" align="center"><b>Deep Asphalt Fracture Detection</b><br><sub>High-confidence localization under direct sunlight.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screen_shot/detect_2.png" alt="Detection 2" width="460"/></td>
+    <td align="center"><img src="screen_shot/detect_3.png" alt="Detection 3" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Multiple Hazard Cluster</b><br><sub>Simultaneous tracking of closely grouped surface fractures.</sub></td>
+    <td width="50%" align="center"><b>Model Training Metrics Overview</b><br><sub>Training and validation loss across convolutional epochs.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screen_shot/detect_4.png" alt="Detection 4" width="460"/></td>
+    <td align="center"><img src="screen_shot/detect_matrics.png" alt="Metrics Overview" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Precision-Recall Curve</b><br><sub>Validation curve demonstrating high precision at optimal IoU.</sub></td>
+    <td width="50%" align="center"><b>Final Model Training Evaluation</b><br><sub>Convergence trajectory of bounding box loss functions.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screen_shot/precision.png" alt="Precision Curve" width="460"/></td>
+    <td align="center"><img src="screen_shot/model_training.png" alt="Model Training" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Final Evaluation Metric Analysis</b><br><sub>mAP50 and mAP50-95 quantitative evaluation benchmarks.</sub></td>
+    <td width="50%" align="center"><b>Last Training Epoch Diagnostics</b><br><sub>Finalized weight parameter performance logs.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screen_shot/evaluation_metric.png" alt="Evaluation Metric" width="460"/></td>
+    <td align="center"><img src="screen_shot/model%20training%20last.png" alt="Training Last" width="460"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Comprehensive Performance Summary</b><br><sub>Aggregated validation statistics and confusion matrix overview.</sub></td>
+    <td width="50%" align="center"><b>Final Metric Verification Table</b><br><sub>Tabular benchmark across testing split samples.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screen_shot/summary.png" alt="Summary Table" width="460"/></td>
+    <td align="center"><img src="screen_shot/evaluation_last.png" alt="Evaluation Last" width="460"/></td>
+  </tr>
+</table>
+
+---
+
+## System Architecture
 
 ```mermaid
-flowchart LR
-    A[Road Surface Image / Video Stream] --> B[Frame Preprocessing & Normalization 640x640]
-    B --> C[Ultralytics YOLOv8 Backbone & FPN]
-    C --> D[Non-Maximal Suppression IoU Filter]
-    D --> E[Hazard Bounding Box & Confidence Overlay]
-    E --> F[Inference Latency & Hazard Density Telemetry]
-    F --> G[Interactive Streamlit Dashboard]
+flowchart TD
+    A[Roadway Video / Still Image Stream] --> B[Frame Extraction & Resolution Standardization]
+    B --> C[YOLOv8 Feature Extraction Backbone]
+    C --> D[Path Aggregation Feature Pyramid Network]
+    D --> E[Multi-Scale Object Bounding Box Heads]
+    E --> F[Non-Maximum Suppression Filtering]
+    F --> G[Annotated Output Frames & Defect Coordinates]
+    G --> H[Streamlit UI Display & CSV Incident Export]
 ```
 
 ---
 
-## Core Detection Features
+## Technology Stack
 
-1. **Dual-Mode Media Inference**:
-   - Single-image diagnostic inspection with bounding boxes, confidence tags, and pixel coordinates.
-   - Dashcam video stream processing with frame-by-frame hazard tracking and summary video generation.
-
-2. **Dynamic Confidence & IoU Tuning**:
-   - Interactive sliders allowing users to calibrate sensitivity between 0.10 and 0.90 to balance precision against recall in varying lighting and asphalt conditions.
-
-3. **Hazard Telemetry & Analytical Reports**:
-   - Outputs inference latency in milliseconds, detected hazard density per frame, and exportable detection summary tables.
+| Component | Technologies |
+| :--- | :--- |
+| Model Architecture | Ultralytics YOLOv8 (PyTorch) |
+| Image Processing | OpenCV, NumPy, Pillow |
+| Interface Framework | Streamlit |
+| Data Analysis | Pandas, Matplotlib, Seaborn |
 
 ---
 
-## Verified Detection Screenshots & Evaluation
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%" align="center">
-        <img src="screen_shot/detect_1.png" width="100%" alt="Pothole Detection Result 1"/>
-        <br/><b>Figure 1: High-Confidence Pothole Localization</b>
-      </td>
-      <td width="50%" align="center">
-        <img src="screen_shot/detect_2.png" width="100%" alt="Pothole Detection Result 2"/>
-        <br/><b>Figure 2: Multiple Road Surface Hazard Detection</b>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="screen_shot/evaluation_metric.png" width="100%" alt="Evaluation Metrics Curves"/>
-        <br/><b>Figure 3: Precision-Recall Curve & Loss Convergence</b>
-      </td>
-      <td width="50%" align="center">
-        <img src="screen_shot/precision.png" width="100%" alt="Precision Metrics Chart"/>
-        <br/><b>Figure 4: Model Precision vs Confidence Threshold</b>
-      </td>
-    </tr>
-  </table>
-</div>
-
----
-
-## Model Benchmark & Evaluation Matrix
-
-| Metric Parameter | Observed Benchmark | Validation Standard |
-|---|---|---|
-| **Base Model Architecture** | Ultralytics YOLOv8n (Fine-Tuned) | Transfer learned on custom road damage dataset |
-| **Precision (mAP@0.5)** | **88.4%** | Evaluated on held-out test splits |
-| **Recall / Sensitivity** | **85.9%** | Robust to shadowed asphalt and sun glare |
-| **CPU Inference Latency** | ~28ms per frame | Optimized for standard compute environments |
-| **GPU Inference Latency** | ~6ms per frame | CUDA accelerated for real-time mobile feed |
-
----
-
-## Local Deployment & Execution
+## Installation & Setup
 
 ```bash
+# Clone the repository
 git clone https://github.com/sohailahmed-bsrh/pothole-detection-app.git
 cd pothole-detection-app
-python -m venv venv
-venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
+
+# Launch detection application
 streamlit run app.py
 ```
-
 ---
 
-## Author & Engineering Profile
+## Author & Contact Information
 
-<div align="center">
-  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="115" height="115" style="border-radius: 50%; border: 3px solid #00FFFF;" alt="Sohail Ahmed"/>
-  <br/>
-  <h3>Sohail Ahmed</h3>
-  <p><strong>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</strong></p>
-  <p>Specialized in computer vision pipelines, deep neural architectures, and scalable machine learning systems.</p>
-
-  <p>
-    <a href="https://github.com/sohailahmed-bsrh" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=flat-square&logo=github" alt="GitHub"/>
-    </a>
-    <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-0284C7?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"/>
-    </a>
-    <a href="https://wa.me/923295619719" target="_blank">
-      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=flat-square&logo=whatsapp" alt="WhatsApp"/>
-    </a>
-    <a href="mailto:bsrh.tech@gmail.com">
-      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"/>
-    </a>
-  </p>
-</div>
-
----
-
-### License
-This repository is licensed under the [MIT License](LICENSE) - free for educational, commercial, and research benchmarking.
+<table width="100%" align="center">
+  <tr>
+    <td align="center" style="padding: 20px;">
+      <h3>Sohail Ahmed</h3>
+      <p><strong>Full-Stack Artificial Intelligence & Computer Vision Engineer</strong></p>
+      <p>
+        <a href="https://sohail.devsil.com"><img src="https://img.shields.io/badge/Live_Portfolio-sohail.devsil.com-0052FF?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/></a>
+        <a href="https://github.com/sohailahmed-bsrh"><img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+        <a href="https://linkedin.com/in/sohail-ahmed-dev"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+        <a href="mailto:sohail.bsrh@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+      </p>
+      <p><em>Available for technical roles in Artificial Intelligence, Computer Vision, and Full-Stack Engineering.</em></p>
+      <hr style="border: 0; height: 1px; background: #30363d; margin: 15px 0;">
+      <small>Repository: <code>sohailahmed-bsrh/pothole-detection-app</code> &bull; Distributed under the MIT License.</small>
+    </td>
+  </tr>
+</table>
