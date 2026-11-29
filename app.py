@@ -315,7 +315,7 @@ elif mode == "Video Detection":
         with open(output_video, "rb") as file:
 
             st.download_button(
-                "⬇ Download Detected Video",
+                "Download Processed Video",
                 data=file,
                 file_name="Detected_Potholes.mp4",
                 mime="video/mp4",
