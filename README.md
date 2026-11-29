@@ -1,118 +1,75 @@
-<div align="center">
+# Road Pothole Detection & Vision Intelligence System
 
-# 🛣️ AI Road Pothole Detection System
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Status: Production](https://img.shields.io/badge/Status-Production%20Live-brightgreen.svg)](https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/)
 
-### Intelligent Road Damage Detection using YOLOv8, FastAPI, and React (No-Node)
+## Executive Overview
+An autonomous computer vision system powered by a custom-trained YOLOv8 neural network for real-time pothole identification on municipal roadways.
 
-<p align="center">
-
-An AI-powered Computer Vision application that automatically detects road potholes from images and videos using the YOLOv8 object detection model and provides a stunning, modern web interface built with React and FastAPI.
-
-</p>
-
-<p align="center">
-
-<img src="https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react"/>
-
-<img src="https://img.shields.io/badge/FastAPI-0.104-green?style=for-the-badge&logo=fastapi"/>
-
-<img src="https://img.shields.io/badge/YOLOv8-Ultralytics-red?style=for-the-badge"/>
-
-<img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-green?style=for-the-badge"/>
-
-</p>
-
-</div>
+🔗 **Live Public Application:** [https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/](https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/)
 
 ---
 
-# 📖 **Project Overview**
-
-Road potholes are one of the major causes of traffic accidents, vehicle damage, and increased road maintenance costs. Manual road inspection is time-consuming, expensive, and often inefficient.
-
-This project presents a next-generation AI-powered Road Pothole Detection System that automatically detects potholes from road images and videos using the YOLOv8 object detection model. The application features a robust FastAPI backend for high-performance ML inference, paired with a stunning React frontend boasting a premium dark-mode, glassmorphism design.
-
----
-
-# **✨ Features**
-
-- 🚀 **AI-powered detection**: Uses YOLOv8 for fast and accurate road pothole detection.
-- 📤 **Drag & Drop Upload**: Upload road images and videos through an interactive web interface.
-- 🧠 **Automatic object detection**: Bounding boxes are drawn automatically.
-- 📊 **Metrics Dashboard**: Displays total detected potholes and average detection confidence.
-- ⚡ **FastAPI Backend**: Robust backend architecture for serving ML models in production.
-- 🌐 **Modern React Application**: Stunning UI built using React directly in the browser via CDN (No Node.js required!).
-- 📥 **Download Results**: Easily download the processed images and videos.
+## Key Features & Analytics Capabilities
+- **High-Precision**: High-Precision Image Detection with real-time bounding box annotations.
+- **Full**: Full Video Stream Detection processing roadway video recordings.
+- **Dynamic**: Dynamic Confidence Threshold slider for precision vs recall calibration.
+- **Comprehensive**: Comprehensive Detection Summary reporting pothole counts and mean confidence.
+- **Exportable**: Exportable detection results with processed imagery and tabular metrics.
 
 ---
 
-# **🛠️ Technologies Used**
+## Dataset & Model Specifications
 
-| Category | Technology |
-|-----------|------------|
-| Frontend Web Framework | React (via CDN) |
-| Backend API | FastAPI |
-| Deep Learning Framework | Ultralytics YOLOv8 |
-| Computer Vision | OpenCV |
-| Machine Learning | NumPy |
+- **Dataset Description:** Curated road surface dataset comprising annotated road hazard imagery with bounding box coordinates for asphalt degradation.
+- **Model Architecture & Methodology:** Ultralytics YOLOv8 custom-trained weights (`best.pt`, 5.95 MB), optimized for fast CPU/GPU inference latency with high mean Average Precision (mAP).
+- **Interface & Framework:** Built with Python, Streamlit, Plotly Express, and Scikit-Learn / Ultralytics.
 
 ---
 
-# **📂 Project Structure**
+## Local Setup & Installation
 
-```text
-Road-Pothole-Detection-System/
-│
-├── backend/
-│   ├── main.py (FastAPI application)
-│   ├── requirements.txt
-│   └── static/
-│       ├── index.html (React Frontend)
-│       └── style.css
-│
-├── best.pt (YOLOv8 Model Weights)
-└── README.md
-```
-
----
-
-# **🚀 Installation and Setup**
-
-Because this project uses a CDN-based React setup, **you do not need to install Node.js or `npm`**. The entire application (both the ML backend and the React web UI) runs from a single Python command!
-
-### **1. Clone the Repository**
+To run this application locally on your workstation:
 
 ```bash
-git clone https://github.com/sohail-ahmed-26/Pothole_Detection_App.git
-cd Pothole_Detection_App
-```
+# 1. Clone repository
+git clone https://github.com/sohailahmed-bsrh/pothole-detection-app.git
+cd pothole-detection-app
 
-### **2. Setup and Run the App**
+# 2. Create and activate virtual environment
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On Linux/macOS:
+source venv/bin/activate
 
-Open a terminal and navigate to the backend folder:
-
-```bash
-cd backend
+# 3. Install dependencies
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+
+# 4. Launch Streamlit application
+streamlit run app.py
 ```
 
-### **3. View the App**
-Open your web browser and go to:
-👉 **http://localhost:8000**
-
-You will instantly see the React application!
+The application will launch in your browser at `http://localhost:8501`.
 
 ---
 
-# **👨‍💻 Author**
+## Cloud Deployment
 
-## **Sohail Ahmed**
-**AI Engineer | Data Scientist | Computer Vision Enthusiast**
+This repository is optimized for deployment on **Streamlit Community Cloud**:
+- **Main file path:** `app.py`
+- **Branch:** `main`
+- **Python version:** 3.10+
+- **Live Deployment URL:** [https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/](https://sohailahmed-bsrh-pothole-detection-app-app-qomnem.streamlit.app/)
 
-📧 Email: nextgenaihub.com@gmail.com
-🔗 LinkedIn: https://www.linkedin.com/in/sohail-ahmed-devsil
-🐙 GitHub: https://github.com/sohail-ahmed-26
-🌐 Portfolio: https://sohail.devsil.com
+---
 
-*"Turning ideas into intelligent solutions through Artificial Intelligence."*
+## Author & Engineering Attribution
+
+**Sohail Ahmed**  
+AI & Data Science Engineer  
+- **GitHub:** [@sohailahmed-bsrh](https://github.com/sohailahmed-bsrh)  
+- **Portfolio:** [sohailahmed.devsil.com](https://sohailahmed.devsil.com)  
+- **LinkedIn:** [sohail-ahmed-bsrh](https://linkedin.com/in/sohail-ahmed-bsrh)

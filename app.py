@@ -14,7 +14,7 @@ import os
 
 st.set_page_config(
     page_title="AI Road Pothole Detection",
-    page_icon="🛣️",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -25,7 +25,7 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    return YOLO("best.pt")
+    return YOLO(os.path.join(os.path.dirname(__file__), "best.pt"))
 
 model = load_model()
 
@@ -77,7 +77,7 @@ st.markdown("""
 
 st.markdown("""
 <div class='header'>
-<h1>🛣️ AI Road Pothole Detection System</h1>
+<h1>AI Road Pothole Detection System</h1>
 
 <h4>
 YOLOv8 • Computer Vision • Deep Learning
@@ -94,7 +94,7 @@ Developed by <b>Sohail Ahmed</b>
 # SIDEBAR
 # ----------------------------
 
-st.sidebar.title("📌 Navigation")
+st.sidebar.title("Navigation")
 
 st.sidebar.success("AI Powered Road Inspection")
 
@@ -132,8 +132,8 @@ mode = st.radio(
 
     "### Select Detection Mode",
     [
-        "🖼️ Image Detection",
-        "🎥 Video Detection"
+        "Image Detection",
+        "Video Detection"
 ],
 
     horizontal=True
@@ -146,10 +146,10 @@ st.write("")
 # IMAGE DETECTION
 # ----------------------------
 
-if mode == "🖼️ Image Detection":
+if mode == "Image Detection":
 
     uploaded_file = st.file_uploader(
-        "📤 Upload Road Image",
+        "Upload Road Image",
         type=["jpg", "jpeg", "png"],
         key="image_uploader"
     )
@@ -197,7 +197,7 @@ if mode == "🖼️ Image Detection":
 
         with col1:
 
-            st.subheader("🖼️ Original Image")
+            st.subheader("Original Image")
 
             st.image(
                 image,
@@ -206,7 +206,7 @@ if mode == "🖼️ Image Detection":
 
         with col2:
 
-            st.subheader("✅ Detection Result")
+            st.subheader("Detection Result")
 
             st.image(
                 detected_image,
@@ -219,38 +219,38 @@ if mode == "🖼️ Image Detection":
 
         with m1:
             st.metric(
-                "🕳️ Potholes",
+                "Potholes Detected",
                 potholes
             )
 
         with m2:
             st.metric(
-                "🎯 Avg Confidence",
+                "Avg Confidence",
                 f"{confidence:.2f}%"
             )
 
         with m3:
             st.metric(
-                "🤖 Model",
+                "Model Architecture",
                 "YOLOv8"
             )
 
         with m4:
             st.metric(
-                "⚡ Time",
+                "Latency",
                 f"{total_time:.2f}s"
             )
 
-        st.success("✅ Image Detection Completed Successfully")
+        st.success("Image Detection Completed Successfully")
 
         # ----------------------------
 # VIDEO DETECTION
 # ----------------------------
 
-elif mode == "🎥 Video Detection":
+elif mode == "Video Detection":
 
     video_file = st.file_uploader(
-        "📹 Upload Road Video",
+        "Upload Road Video",
         type=["mp4", "avi", "mov"],
         key="video_uploader"
     )
@@ -310,7 +310,7 @@ elif mode == "🎥 Video Detection":
         cap.release()
         writer.release()
 
-        st.success("✅ Video Detection Completed")
+        st.success("Video Detection Completed")
 
         with open(output_video, "rb") as file:
 
@@ -326,7 +326,7 @@ elif mode == "🎥 Video Detection":
 # ============================
 
 st.markdown("---")
-st.subheader("📷 Live Camera Detection")
+st.subheader("Live Camera Detection")
 
 start_camera = st.checkbox("Start Live Camera")
 
@@ -369,10 +369,10 @@ if start_camera:
 # DETECTION SUMMARY (IMAGE)
 # ----------------------------
 
-if mode == "🖼️ Image Detection" and uploaded_file is not None:
+if mode == "Image Detection" and uploaded_file is not None:
 
     st.write("")
-    st.markdown("## 📊 Detection Summary")
+    st.markdown("## Detection Summary")
 
     if potholes > 0:
 
@@ -416,7 +416,7 @@ if mode == "🖼️ Image Detection" and uploaded_file is not None:
     with open(temp_output.name, "rb") as file:
 
         st.download_button(
-            "📥 Download Detection Result",
+            "Download Detection Result",
             data=file,
             file_name="Detected_Potholes.png",
             mime="image/png",
@@ -433,14 +433,14 @@ st.markdown(
 """
 <div style="text-align:center;padding:20px;color:gray;">
 
-<h3>🛣️ AI Road Pothole Detection System</h3>
+<h3>AI Road Pothole Detection System</h3>
 
 <p>
 Powered by <b>YOLOv8</b> • Built with <b>Streamlit</b>
 </p>
 
 <p>
-Developed with ❤️ by <b>Sohail Ahmed</b>
+Engineered by <b>Sohail Ahmed</b>
 </p>
 
 </div>
